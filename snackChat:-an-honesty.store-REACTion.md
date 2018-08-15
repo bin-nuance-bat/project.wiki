@@ -5,12 +5,12 @@
 
 ## tips
 
-# selectors
+### selectors
 
-# functional components
+### functional components
 
-# containers
+### containers
 
-# redux store
+### redux store
 
-# lifecycle method uses
+### lifecycle method uses
