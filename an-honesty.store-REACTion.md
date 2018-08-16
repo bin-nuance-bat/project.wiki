@@ -7,7 +7,7 @@
 **??**
 **## How to REACT-**
 
-### functional components
+### Functional components
 Here we have a 2 different ShoppingList components, 
 ```JSX 
 class ShoppingList extends Component {
@@ -38,15 +38,40 @@ const ShoppingList = props => {
 What is the difference between the functionalities of the 2 components?
 None, they do the same thing. So we can use either one right? Well that would be like saying that using `let` is the same as using `const` in cases where we don't reassign. A functional component (2nd example) can't have a state or lifecycle methods, this makes the code simpler which is what we want. 
   
-### redux store
+### Redux store
+Say you have the following in your redux store.
+```JSON 
+{
+"age": 15,
+"isAdult": false
+}
+```
+The 2nd property if completely redundant. It might mean you don't have to do a `state.age > 17` check when fetching the information, but it also means you have to do that check everytime you set the age, and it in larger applications will just make the sore cluttered. Another example of redundant information is
+```JSON
+{
+  "pets": {
+    "Hedwig": {"type": "owl", "gender": "female"},
+    "Scabbers": {"type": "Rat", "gender": "male"},
+    "Trevor": {"type": "Toad", "gender": "male"},
+    "Crookshanks": {"type": "Cat", "gender": "male"}
+  },
+    "selectedPet": {"name": "Hedwig", "type": "owl", "gender": "female"}
+}
+```
+Here `selectedPet` should just be `"Hedwig"`, because the rest of the information could be obtained by looking at `pets`.
+### Selectors
+Using the above technique can easily lead you to make another mistake, passing too much information from the state to a component. Take the above example, and say the component only needs to know the details of the selected pet. You could pass it's name and all the pets as separate props and have the component get the information. This would make the component smarter than it needs to be. We want it dumb because the less your component can do, the less it can do wrong. So instead we should use this,
 
-
-### selectors
-
-### containers
+```javascript
+const mapStateToProps = state => {
+  return {
+    pet: state.pets[state.slectedPet]
+  };
+}; 
+```
 
 ### lifecycle method uses
 
 ### use of arrow functions
 
-###BONUS - get dev tools
+### BONUS - get dev tools
