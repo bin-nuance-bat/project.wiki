@@ -65,10 +65,12 @@ Using the above technique can easily lead you to make another mistake, passing t
 ```javascript
 const mapStateToProps = state => {
   return {
-    pet: state.pets[state.slectedPet]
+    pet: {...state.pets[state.selectedPet], name: state.selectedPet}
+
   };
 }; 
 ```
+where we have made use of the [spread notation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax). This means that the prop never sees information it doesn't need.
 
 ### lifecycle method uses
 
