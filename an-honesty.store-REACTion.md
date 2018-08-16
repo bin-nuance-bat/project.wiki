@@ -22,7 +22,8 @@ class ShoppingList extends Component {
   }
 }
 
-// Example usage: <ShoppingList items={["Wand", "Robes", "Owl", "Bertie Bott's Every Flavour Beans"]} /> 
+// Example usage: <ShoppingList items={["Wand", "Robes", "Owl", 
+//                                            "Bertie Bott's Every Flavour Beans"]} /> 
 ```
 ```JSX 
 const ShoppingList = props => {
