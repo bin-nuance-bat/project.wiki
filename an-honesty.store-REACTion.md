@@ -67,14 +67,19 @@ Using the above technique can easily lead you to make another mistake, passing t
 const mapStateToProps = state => {
   return {
     pet: {...state.pets[state.selectedPet], name: state.selectedPet}
-
   };
 }; 
 ```
 where we have made use of the [spread notation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax). This means that the prop never sees information it doesn't need.
 
-### lifecycle method uses
+### ComponentDidUnmount
+clear things
 
 ### use of arrow functions
+don't pass them in unescarily
 
-### BONUS - get dev tools
+### Bonus tip - Get dev tools
+The dev tools for React and Redux are very useful. React giving you information on what components have been rendered, their state and props. Redux lets you see the action history, with the full state and the action at each stage. You can also change the state of components and Redux store.
+
+### Conclusion
+--??-?-??--
