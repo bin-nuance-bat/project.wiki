@@ -5,7 +5,8 @@
 **?? - Not sure on target audience, do I need this? (mention differnt grouping)**
 **## not so good **
 **??**
-**## How to REACT-**
+
+## Top Tips
 
 ### Functional components
 Here we have a 2 different ShoppingList components, 
