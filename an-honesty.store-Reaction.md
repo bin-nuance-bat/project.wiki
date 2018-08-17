@@ -1,10 +1,6 @@
-[REACT](https://reactjs.org/) as you probably know, is a javascript library. It is efficient, allows complex UIs to be created from small isolated code blocks called components and can walk your dog (one of those is a lie).
-**- talk about redux**
+During this summer, I had an internship at Scott Logic (link to Isaac's post?) at the Newcastle office. We worked on kiosk for the honesty store (do other stores have one?) that would allow users to send themselves reminders on slack to pay for the item. We used Tensorflow to create (link to will's post?) a machine learning model to identify the app. This blog is about some useful practices with React and Redux, which is what was used to build the UI. 
 
-**## uses**
-**?? - Not sure on target audience, do I need this? (mention differnt grouping)**
-**## not so good **
-**??**
+[React](https://reactjs.org/) as you probably know, is a javascript library. It is efficient, allows complex UIs to be created from small isolated code blocks called components and can walk your dog (one of those is a lie). [Redux](https://redux.js.org/basics/usagewithreact) can be used with react to share state information amongst components without having it pass it through others.
 
 ## Top Tips
 
@@ -74,7 +70,7 @@ const mapStateToProps = state => {
 where we have made use of the [spread notation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax). This means that the prop never sees information it doesn't need.
 
 ### Passing functions as props
-As you might already know `onClick={this.addStudent}` is more efficient than `onClick={() => this.addStudent()}`, because the later creates a new function. There might be cases such as when you need to pass in an argument where the former is not suitable. However the thing to remember is that in REACT, components are rerendered when they are updated, which means that the function would be created multiple times and it can create unnecessary     
+As you might already know `onClick={this.addStudent}` is more efficient than `onClick={() => this.addStudent()}`, because the latter creates a new function. There might be cases such as when you need to pass in an argument where the former is not suitable. However the thing to remember is that in REACT, components are rerendered when they are updated, which means that the function would be created multiple times and it can create unnecessary     
 
 ### ComponentWillUnmount
 ComponentWillUnmount is a lifecycle method that is called just before a component unmounts (is no longer rendered). This should be used to cleanup any timeouts and intervals left to avoid unwanted behaviour or errors. 
@@ -83,4 +79,4 @@ ComponentWillUnmount is a lifecycle method that is called just before a componen
 The dev tools for React and Redux are very useful. React giving you information on what components have been rendered, their state and props. Redux lets you see the action history, with the full state and the action at each stage. You can also change the state of components and Redux store.
 
 ### Conclusion
---??-?-??--
+To conclude React and Redux, are very useful but not magical. Remember to keep things simple and clear up after yourself.
