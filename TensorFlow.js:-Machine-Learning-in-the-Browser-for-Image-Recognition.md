@@ -67,7 +67,7 @@ Collecting the training data needed to build a model can be a *very* tedious pro
 
   The more images you have in a class that are too similar to each other, the more likely the model will find something in those images to over-fit to. If 2 images in our training set looked too alike, 1 of them got the axe. This made it much better at picking up on the details we wanted it to, ones related to the object of interest.
 
-Towards the end of our project we had a stream-lined process whereby each member of the team would take a few photos of each product each day. This meant the person holding the product, their clothing, the time of day and as such lighting conditions, and the way in which a product was held were all varied a great deal across all of our training data.
+  Towards the end of our project we had a stream-lined process whereby each member of the team would take a few photos of each product each day. This meant the person holding the product, their clothing, the time of day and as such lighting conditions, and the way in which a product was held were all varied a great deal across all of our training data.
 
 - **Make use of an "unknown" class**
 
