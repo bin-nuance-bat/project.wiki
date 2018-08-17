@@ -1,5 +1,5 @@
 During this summer, I had an internship at Scott Logic (
-link to Isaac's post?) at the Newcastle office. We worked on kiosk for the honesty store (do other stores have one?) that would allow users to send themselves reminders on slack to pay for the item. We used Tensorflow to create (link to will's post?) a machine learning model to identify the app. This blog is about some useful practices with React and Redux, which is what was used to build the UI. 
+link to Isaac's post?) at the Newcastle office. We worked on kiosk for the honesty store (do other offices have an honesty store?) that would allow users to send themselves reminders on slack to pay for the item. We used Tensorflow to create (link to will's post?) a machine learning model to identify the app. This blog is about some useful practices with React and Redux, which is what was used to build the UI. 
 
 [React](https://reactjs.org/) as you probably know, is a javascript library. It is efficient, allows complex UIs to be created from small isolated code blocks called components and can walk your dog (one of those is a lie). [Redux](https://redux.js.org/basics/usagewithreact) can be used with react to share state information amongst components without having it pass it through others.
 
