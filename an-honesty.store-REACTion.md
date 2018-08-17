@@ -73,11 +73,11 @@ const mapStateToProps = state => {
 ```
 where we have made use of the [spread notation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax). This means that the prop never sees information it doesn't need.
 
-### ComponentDidUnmount
-clear things
+### Passing functions as props
+As you might already know `onClick={this.addStudent}` is more efficient than `onClick={() => this.addStudent()}`, because the later creates a new function. There might be cases such as when you need to pass in an argument where the former is not suitable. However the thing to remember is that in REACT, components are rerendered when they are updated, which means that the function would be created multiple times and it can create unnecessary     
 
-### use of arrow functions
-don't pass them in unescarily
+### ComponentWillUnmount
+ComponentWillUnmount is a lifecycle method that is called just before a component unmounts (is no longer rendered). This should be used to cleanup any timeouts and intervals left to avoid unwanted behaviour or errors. 
 
 ### Bonus tip - Get dev tools
 The dev tools for React and Redux are very useful. React giving you information on what components have been rendered, their state and props. Redux lets you see the action history, with the full state and the action at each stage. You can also change the state of components and Redux store.
