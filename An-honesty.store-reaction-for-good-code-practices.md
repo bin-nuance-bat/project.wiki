@@ -45,7 +45,7 @@ Say you have the following in your redux store.
 "isAdult": false
 }
 ```
-The 2nd property if completely redundant. It might mean you don't have to do a `state.age > 17` check when fetching the information, but it also means you have to do that check everytime you set the age, and it in larger applications will just make the sore cluttered. Another example of redundant information is
+The 2nd property if completely redundant. It might mean you don't have to do a `state.age > 17` check after fetching the information, but it also means you have to do that check everytime you set the age, and it in larger applications will just make the sore cluttered. Another example of redundant information is
 ```JSON
 {
   "pets": {
@@ -57,7 +57,7 @@ The 2nd property if completely redundant. It might mean you don't have to do a `
     "selectedPet": {"name": "Hedwig", "type": "owl", "gender": "female"}
 }
 ```
-Here `selectedPet` should just be `"Hedwig"`, because the rest of the information could be obtained by looking at `pets`.
+Here `state.selectedPet` should just be `"Hedwig"`, because the rest of the information could be obtained by looking at `state.pets`.
 ### Selectors
 Using the above technique can easily lead you to make another mistake, passing too much information from the state to a component. Take the above example, and say the component only needs to know the details of the selected pet. You could pass it's name and all the pets as separate props and have the component get the information. This would make the component smarter than it needs to be. We want it dumb because the less your component can do, the less it can do wrong. So instead we should use this,
 
