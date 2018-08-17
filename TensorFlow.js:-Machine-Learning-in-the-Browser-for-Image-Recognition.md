@@ -40,9 +40,9 @@ Moreover, when it came to the training process we noticed a distinct difference 
 
 This could explain some of the performance loss. While using our model training app, we were able to load in maybe 400-500 training images in Chrome on windows, a couple hundred more in Firefox and almost none in Edge before the browser crashed. But, on Mac OS, we could easily load up 1000+ training images and while performance wasn't anywhere near that of the regular TensorFlow library, it did work.
 
-### Consider how many classes you need
+### Consider training outside the browser
 
-As previously mentioned, we wanted a model that could recognise around 50 different products from a shop - with the possibility to expand on this in future - but we had very little success with this. We were able to train a pretty good model using only 4 products though. Therefore, if a use case only requires a small number of classes, it'll probably do alright. But, anything higher than single digits is probably a no-go. As such, it may be that as in our situation, the models needs to be trained using the regular TensorFlow library outside of the browser. You can export this to a web-friendly format for later use.
+As previously mentioned, we wanted a model that could recognise around 50 different products from a shop - with the possibility to expand on this in future - but we had very little success training such a model in-browser. We were able to train a pretty good model using only 4 products, though. Therefore, if a use case only requires a small number of classes, it'll probably do alright. But, anything higher than single digits is probably a no-go. As such, it may be that as in our situation, the models needs to be trained using the regular TensorFlow library outside of the browser. You can export this to a web-friendly format for later use using [`tfjs-converter`](https://github.com/tensorflow/tfjs-converter).
 
 ### Experiment with confidence metrics
 
