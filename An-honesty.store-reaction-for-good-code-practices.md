@@ -1,12 +1,13 @@
-During this summer, I had an internship at Scott Logic at the Newcastle office. Having little experience in real software projects, I found this experience to teach me a lot. We worked on kiosk for the honesty store (do other offices have an honesty store?) that would allow users to send themselves reminders on slack to pay for the item. For this we used react/redux for UI, Tensorflow to create (link to will's post?) a machine learning model to identify the products and cloud-based services provided by Google’s Firebase for hosting, cloud functions and storage.  To learn more about the internship click here
-link to Isaac's post?). In this blog I will discuss code practices for react and redux, they follow basic principles that many of you will know but have been put into context.
+This summer I completed an internship (LINK isaac's post) at Scott Logic, in their Newcastle office. Having little experience of real software projects, I found I have learnt a lot from this experience. We worked on a kiosk for the honesty store that would allow users to send themselves slack reminder to pay for the item.
 
-[React](https://reactjs.org/) as you probably know, is a javascript library. It is efficient, allows complex UIs to be created from small isolated code blocks called components and can walk your dog (one of those is a lie). [Redux](https://redux.js.org/basics/usagewithreact) can be used with react to share state information amongst components without having it pass it through others.
+For this we used react/redux for UI, Tensorflow to create (link to will's post?) a machine learning model to identify the products and cloud-based services provided by Google’s Firebase for hosting, cloud functions and storage. In this blog I will discuss code practices for use with react and redux.
+
+[React](https://reactjs.org/) as you probably know, is a javascript library. It is efficient, Simplifies complex UIs with the help of smaller code blocks called components and can walk your dog (one of those is a lie). [Redux](https://redux.js.org/basics/usagewithreact) can be used with react to share state information amongst components without having it pass it through others.
 
 ## Top Tips
 
 ### Functional components
-Here we have 2 components,
+Here we have 2 components, the first extends the React component, whereas the second is a functional component,
 ```JSX 
 class ShoppingList extends Component {
   render() {
@@ -35,10 +36,10 @@ const ShoppingList = props => {
 }
 ``` 
 What is the difference between the functionalities of the 2 components?
-None, they do the same thing. So we can use either one right? But like using `let` is the same as using `const` in cases where we don't reassign, this isn't best practice.  A functional component (2nd example) can't have a state or lifecycle methods, this makes the code simpler. Simpler code should always be a goal when possible.
+None, they do the same thing. So we can use either one right?  A functional component (2nd example) can't have a state or lifecycle methods, this makes the code simpler. Simpler code should be strived for when possible.
   
-### Redux store
-Say you have the following in your redux store.
+### Avoiding redundant information in Redux
+As an example, we might store information about a user in the store. Like so, 
 ```JSON 
 {
 "age": 15,
@@ -60,19 +61,22 @@ The 2nd property is completely redundant. It might mean you don't have to do a `
 Here we can set `state.selectedPet` to `"Hedwig"` and then any component that needs the rest of the information can get it from `state.pets`.
 
 ### Selectors
-Using the above technique can easily lead you to make another mistake, passing too much information from the state to a component. Take the above example, and say the component only needs to know the details of the selected pet. You could pass its name and all the pets as separate props and have the component get the information. This would make the component smarter than it needs to be. We want it to be dumb because the less your component can do, the less it can do wrong. So instead we should use this,
+Using the above technique can easily lead you to make another mistake, passing too much information from the state to a component. Take the above example, and say the component only needs to know the details of the selected pet. You could pass its name and all the pets as separate props and have the component go through the list of pets to get the selected pet. This component is given too much information, is doing unnecessary work and because of this is less reusable. We want it to be dumb because the less your component can do, the less it can do wrong. So instead we should use this,
 
 ```javascript
+const getSelectedPet = state => 
+  {...state.pets[state.selectedPet], name: state.selectedPet}
+
 const mapStateToProps = state => {
   return {
-    pet: {...state.pets[state.selectedPet], name: state.selectedPet}
+    pet: getSelectedPet(state);
   };
 }; 
 ```
 where we have made use of the [spread notation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax). This means that the prop never sees information it doesn't need.
 
 ### Passing functions as props
-As you might already know `onClick={this.addStudent}` is more efficient than `onClick={() => this.addStudent()}`, because the latter creates a new function. There might be cases such as when you need to pass in an argument where the former is not suitable. However, the thing to remember is that in REACT, components are rerendered when they are updated, which means that the function would be created multiple times and it can create unnecessary performance issues.
+As you might already know `onClick={this.addStudent}` is more efficient than `onClick={() => this.addStudent()}`, because the latter creates a new function. There might be cases such as when you need to pass in an argument where the former is not suitable. However, the thing to remember is that in React, components are rerendered when they are updated, which means that the function would be created multiple times and it can create unnecessary performance issues.
 
 ### ComponentWillUnmount
 ComponentWillUnmount is a lifecycle method that is called just before a component unmounts (is no longer rendered). This should be used to clean up, such as clearing timeouts and intervals.
