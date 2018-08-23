@@ -59,7 +59,7 @@ Let's take another example, say we want to store information of multiple pets av
 ```
 Here we can set `state.selectedPet` to `"Hedwig"` and then any component that needs the rest of the information can get it from `state.pets`.
 
-How does this relate to the behaviour of your components? Let's say we have a component Checkout, that needs the information about the selected pet. You might be tempted to pass in `state.selectedPet` nad `state.pets` to the component like so,  
+How does this relate to the behaviour of your components? Let's say we have a component Checkout, that needs the information about the selected pet. You might be tempted to pass in `state.selectedPet` and `state.pets` to the component like so,  
 ```JSX
 import Checkout from './Checkout';
 import {connect} from 'react-redux';
@@ -78,21 +78,61 @@ But here you are passing too much information to the component, meaning it's cod
 import Checkout from './Checkout';
 import {connect} from 'react-redux';
 
-const getSelectedPet = state => 
-  {...state.pets[state.selectedPet], name: state.selectedPet};
+const getSelectedPet = state => ({
+  ...state.pets[state.selectedPet],
+  name: state.selectedPet
+});
 
 const mapStateToProps = state => ({
-    pet: getSelectedPet(state);
-}); 
+  pet: getSelectedPet(state)
+});
 
-export default connect(
-  mapStateToProps,
-)(Checkout);
+export default connect(mapStateToProps)(Checkout);
 ```
 where we have made use of the [spread notation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax). This means that the prop never sees information it doesn't need.
 
 ### Passing functions as props
-As you might already know `onClick={this.addStudent}` is more efficient than `onClick={() => this.addStudent()}`, because the latter creates a new function. There might be cases such as when you need to pass in an argument where the former is not suitable. However, the thing to remember is that in React, components are rerendered when they are updated, which means that the function would be created multiple times and it can create unnecessary performance issues.
+Let's make a `School` Component, where we can add students at the click of a button. We could use this,
+```JSX 
+class School extends Component {
+  state = {students: []};
+
+  addStudent() {
+    //get student info
+    //add student to state
+  }
+
+  render() {
+    return (
+      <div>
+        <p>Students: {this.state.students}</p>
+        <button onClick={() => this.addStudent()}>Add Student</button>{' '}
+      </div>
+    );
+  }
+}
+```
+As you might already know  `onClick={() => this.addStudent()}` isn't very efficient, because it creates a new function. In React it can be worse because it would generate a new function on each render. Now let's try,#
+```JSX
+class School extends Component {
+  state = {students: []};
+
+  addStudent = () => {
+    //get student info
+    //add student to state
+  };
+
+  render() {
+    return (
+      <div>
+        <p>Students: {this.state.students}</p>
+        <button onClick={this.addStudent()}>Add Student</button>{' '}
+      </div>
+    );
+  }
+}
+```
+This is much nicer. Notice the change in the definition of change reminder. This is because of the nature of the keyword `this`. By using an arrow function in one of the 2 places we ensure that `this` refers to the instance of the Component `School` that we clicked. Alternatively what `this` refers to depends on how the function was called.  To learn more click [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this).
 
 ### Bonus tip - Get dev tools
 The dev tools for React and Redux are very useful. React giving you information on what components have been rendered, their state and props. Redux lets you see the action history, with the full state and the action at each stage. You can also change the state of components and Redux store.
