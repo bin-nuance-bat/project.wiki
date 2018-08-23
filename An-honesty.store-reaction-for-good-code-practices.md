@@ -98,4 +98,4 @@ As you might already know `onClick={this.addStudent}` is more efficient than `on
 The dev tools for React and Redux are very useful. React giving you information on what components have been rendered, their state and props. Redux lets you see the action history, with the full state and the action at each stage. You can also change the state of components and Redux store.
 
 ## Conclusion
-To conclude React and Redux, are very useful but not magical. Remember to keep things simple and clear up after yourself.
+To conclude React and Redux, are very useful but not magical. I started this project with no knowledge of React and these tips are the less obvious pieces of information I learnt. They are not essential to creating a working app which makes them easy to avoid/miss but they are very useful to make your code easier to deal with and cleaner to read.    
