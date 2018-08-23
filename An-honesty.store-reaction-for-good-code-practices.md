@@ -73,7 +73,7 @@ export default connect(
   mapStateToProps,
 )(Checkout);
 ```
-But here you are passing too much information to the component, meaning it's code has to be more complicated and it's not dumb. Dumb components are useful as they tend to be more reusable. Instead look at, 
+But here you are passing too much information to the component, meaning it's code has to be more complicated and it's not dumb. Dumb components are useful as they tend to be more reusable. Now look at, 
 ```JSX
 import Checkout from './Checkout';
 import {connect} from 'react-redux';
