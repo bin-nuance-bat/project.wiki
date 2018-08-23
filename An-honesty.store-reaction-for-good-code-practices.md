@@ -28,7 +28,7 @@ or we can create a state-less functional component like this,
 const ShoppingList = props => (
       <div className="shopping-list">
         <ul>
-          {this.props.items.map(item => (<li>item</li>))}
+          {props.items.map(item => (<li>item</li>))}
         </ul>
       </div>
     )
