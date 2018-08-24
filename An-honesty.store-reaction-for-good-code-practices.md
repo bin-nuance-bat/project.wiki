@@ -112,7 +112,7 @@ class School extends Component {
   }
 }
 ```
-As you might already know  `onClick={() => this.addStudent()}` isn't very efficient, because it creates a new function. In React it can be worse because it would generate a new function on each render. Now let's try,#
+As you might already know  `onClick={() => this.addStudent()}` isn't very efficient, because it creates a new function. In React it can be worse because it would generate a new function on each render. Now let's try,
 ```JSX
 class School extends Component {
   state = {students: []};
