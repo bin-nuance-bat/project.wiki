@@ -1,5 +1,7 @@
 [TensorFlow](https://www.tensorflow.org/), as you may have heard, is an open source library for machine learning, originally developed by Google. However, you may not be familiar with TensorFlow.js - an implementation of some of the basic frameworks in JavaScript designed to run in the browser, as well as Node.js, by taking advantage of WebGL to accelerate computations. 
 
+![TensorFlow.js](https://js.tensorflow.org/images/TF_JS_lockup.png)
+
 Using this relatively new development in machine learning, we attempted to build a web app that applied some of its features in order to recognise products sold in the office honesty store from a camera feed. Along the way we were met with several challanges, however, so hopefully by compiling some of what we learned it might save you some time should you decide to use TensorFlow.js in future.
 
 ## What's it good at?
@@ -11,6 +13,8 @@ Playing around with the [Emoji Scavanger Hunt](https://emojiscavengerhunt.withgo
 That said, it is evident they have compensated for this lack of performance by reducing accuracy and confidence levels. With some emjoi's in particular, such as the light-bulb, it is very easy to get a false positive.
 
 The [PacMan](https://storage.googleapis.com/tfjs-examples/webcam-transfer-learning/dist/index.html) demo is also a lot of fun to play with. It retrains the commonly used [MobileNet](https://arxiv.org/abs/1704.04861) network to predict a new set of categories or "classes". In this instance, those classes are the 4 directions you'd like to move PacMan in. This is an excellent example of how quickly and easily we are able to use [transfer learning](ftp://ftp.cs.wisc.edu/machine-learning/shavlik-group/torrey.handbook09.pdf) in the browser to perform basic classifications on, relatively speaking, tiny data sets.
+
+![PacMan](https://js.tensorflow.org/images/pacman-controller.png)
 
 ## What's it not so good at?
 
@@ -38,7 +42,9 @@ If considering specific devices to target, it may be worth loading up [WebGL Rep
 
 When it came to the training process we noticed a distinct difference in success between Windows and Mac OS and even differences between individual browsers. It turns out that Mac's are much better at in-browser training than PC's. Mac's have great support for OpenGL out of the box while Windows does not. Therefore, browsers like Chrome and FireFox use [ANGLE](https://en.wikipedia.org/wiki/ANGLE_(software)) to translate OpenGL API calls to Direct3D which is better supported on Windows.
 
-This could explain some of the performance loss. While using our model training app, we were able to load in maybe 400-500 training images in Chrome on windows, a couple hundred more in Firefox and almost none in Edge before the browser crashed. But, on Mac OS, we could easily load up 1000+ training images and while performance wasn't anywhere near that of the Python TensorFlow library, it did work without crashing the browser. 
+This could explain some of the performance loss. While using our model training app, we were able to load in maybe 400-500 training images in Chrome on windows, a couple hundred more in Firefox and almost none in Edge before the browser crashed. But, on Mac OS, we could easily load up 1000+ training images and while performance wasn't anywhere near that of the Python TensorFlow library, it did work without crashing the browser.
+
+![WebGL Crash](https://i.gyazo.com/d8b2ada3aa3fb4dca5093bfed96c2cee.png)
 
 We believe these issues are down to TensorFlow.js having to guess at how much VRAM is available, as this information is not provided by the browser APIs to the JavaScript engine. As a result, it would fill up the VRAM, causing the browser to clean up it's WebGL instance altogether without any way to catch or prevent it. After which, WebGL would not function at all until the browser was restarted altogether.
 
@@ -56,7 +62,9 @@ In transfer-learning we are using an already trained model and re-purposing it f
 
 As such, you have a choice of which model to use for generating these activations. The MobileNet collection of models is an excellent place to start for image-retraining on mobile devices but there are several versions listed on [TensorFlow Hub](https://www.tensorflow.org/hub/modules/image). We saw obvious improvements by using MobileNet V2 as opposed to V1 for a start. Additionally there are different depth multipliers and image resolutions available. The depth multiplier is used to determine the number of nodes used to detect features in the image, a higher multiplier producing better accuracy at the cost of slower performance. Similarly lower image resolution sped up performance but reduced accuracy. 
 
-There's a [handy table](https://github.com/tensorflow/models/tree/master/research/slim/nets/mobilenet#imagenet--checkpoints) comparing the different models on the TensorFlow GitHub that we used to help decide which models to test. After experimenting with a few of these we settled on MobileNet V2 with a depth multiplier of 50% and image resolution of 224 pixels. We found this to be a good compromise between performance and accuracy on the iPad.
+![MobileNet V1 vs V2](https://github.com/tensorflow/models/blob/master/research/slim/nets/mobilenet/mnet_v1_vs_v2_pixel1_latency.png?raw=true)
+
+There's a [handy table](https://github.com/tensorflow/models/tree/master/research/slim/nets/mobilenet#imagenet--checkpoints) comparing the different models on the TensorFlow GitHub that we used to help decide which models to test. After experimenting with a few of these we settled on MobileNet V2 with a depth multiplier of 50% and image resolution of 160 pixels. We found this to be a good compromise between performance and accuracy on the iPad.
 
 ### Collect good training data
 
