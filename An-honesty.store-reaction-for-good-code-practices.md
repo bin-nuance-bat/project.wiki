@@ -7,7 +7,7 @@ For this we used React/Redux for UI, Tensorflow to create (link to will's post?)
 [React](https://reactjs.org/) as you probably know, is a javascript library. It is efficient, simplifies complex UIs with the help of smaller code blocks called components and can walk your dog (one of those is a lie). [Redux](https://redux.js.org/basics/usagewithreact) can be used with React to share state information amongst components without having it pass it through others.
 
 ### Functional components
-Let's create a ShoppingList Componen. This component should take in an array as a prop like so 
+Let's create a `ShoppingList` Component. This component should take in an array as a prop like so 
 `
 <ShoppingList items={["Wand", "Robes", "Owl", "Bertie Bott's Every Flavour Beans"]} />`, and display it as a list. We can make it as a fully-blown React Component like so, 
 ```JSX 
@@ -23,17 +23,17 @@ class ShoppingList extends Component {
   }
 }
 ```
-or we can create a state-less functional component like this, 
+Or we can create a state-less functional component like this, 
 ```JSX 
-const ShoppingList = props => (
+const ShoppingList = ({ items }) => (
       <div className="shopping-list">
         <ul>
-          {props.items.map(item => (<li>{item}</li>))}
+          {items.map(item => (<li>{item}</li>))}
         </ul>
       </div>
     )
 ``` 
-Both of these give the same output, so which is better? A functional component can't have a state or make use of [lifecycle methods](https://reactjs.org/docs/react-component.html), this makes the code simpler to follow as the reader would instantly be able to tell what the function can't do. You might use a fully-blown component if you wanted to use a lifecycle method such as ComponentWillUnmount. This is a lifecycle method that is called just before a component unmounts (is no longer rendered). This should be used to clean up, such as clearing timeouts and intervals.
+Both of these give the same output, so which is better? A functional component can't have a state or make use of [lifecycle methods](https://reactjs.org/docs/react-component.html), this makes the code simpler to follow as the reader would instantly be able to tell what the function can't do. You might use a fully-blown component if you wanted to use a lifecycle method such as `componentWillUnmount`. This is a lifecycle method that is called just before a component unmounts (is no longer rendered). This should be used to clean up, such as clearing timeouts and intervals.
 
 ### Avoiding redundant information in Redux
 Let's say we want to store user information in Redux, we could store it like this,
