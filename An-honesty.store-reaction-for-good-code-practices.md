@@ -7,9 +7,11 @@ For this we used React/Redux for UI, Tensorflow to create (link to will's post?)
 [React](https://reactjs.org/) as you probably know, is a javascript library. It is efficient, simplifies complex UIs with the help of smaller code blocks called components and can walk your dog (one of those is a lie). [Redux](https://redux.js.org/basics/usagewithreact) can be used with React to share state information amongst components without having it pass it through others.
 
 ### Functional components
-Let's create a `ShoppingList` Component. This component should take in an array as a prop like so 
-`
-<ShoppingList items={["Wand", "Robes", "Owl", "Bertie Bott's Every Flavour Beans"]} />`, and display it as a list. We can make it as a fully-blown React Component like so, 
+
+First we will compare 2 different bases to create components, this is all about keeping your code as simple as possible. And not letting it do something you wouldn't want it to, it's like using `const` instead of `let`.
+
+Let's create a `ShoppingList` Component. This component should take in an array as a prop like so,
+`<ShoppingList items={["Wand", "Robes", "Owl", "Bertie Bott's Every Flavour Beans"]} />`, and display it as a list. We can make it as a fully-blown React Component like so, 
 ```JSX 
 class ShoppingList extends Component {
   render() {
@@ -33,9 +35,12 @@ const ShoppingList = ({ items }) => (
       </div>
     )
 ``` 
-Both of these give the same output, so which is better? A functional component can't have a state or make use of [lifecycle methods](https://reactjs.org/docs/react-component.html), this makes the code simpler to follow as the reader would instantly be able to tell what the function can't do. You might use a fully-blown component if you wanted to use a lifecycle method such as `componentWillUnmount`. This is a lifecycle method that is called just before a component unmounts (is no longer rendered). This should be used to clean up, such as clearing timeouts and intervals.
+Both of these give the same output, so which is better? A functional component can't have any state or make use of [lifecycle methods](https://reactjs.org/docs/react-component.html), this makes the code simpler to follow as the reader would instantly be able to tell what the function can't do. You might use a fully-blown component if you wanted to use a lifecycle method such as `componentWillUnmount`. This is a lifecycle method that is called just before a component unmounts (is no longer rendered). This should be used to clean up, such as clearing timeouts and intervals.
 
 ### Avoiding redundant information in Redux
+
+This tip is about minimising the information you store in Redux, making it easier to read and update.
+
 Let's say we want to store user information in Redux, we could store it like this,
 ```JSON 
 {
@@ -45,7 +50,7 @@ Let's say we want to store user information in Redux, we could store it like thi
 ```
 However the 2nd property is completely redundant. It might mean you don't have to do a `state.age > 17` check after fetching the age, but it also means you need to do that check every time you set the age. It will also become cumbersome to expand this system, for example if you want to check if they are a toddler and/or a teenager. 
 
-Let's take another example, say we want to store information of multiple pets available to buy, and have one that's selected.
+Let's take another example, say we want to store information of multiple pets available to buy, and have one that's selected,
 ```JSON
 {
   "pets": {
@@ -57,9 +62,21 @@ Let's take another example, say we want to store information of multiple pets av
     "selectedPet": {"name": "Hedwig", "type": "owl", "gender": "female"}
 }
 ```
-Here we can set `state.selectedPet` to `"Hedwig"` and then any component that needs the rest of the information can get it from `state.pets`.
+Here instead of storing an object in `"selectedPet"` we can store an identifier like so, 
+```JSON
+{
+  "pets": {
+    "Hedwig": {"type": "owl", "gender": "female"},
+    "Scabbers": {"type": "Rat", "gender": "male"},
+    "Trevor": {"type": "Toad", "gender": "male"},
+    "Crookshanks": {"type": "Cat", "gender": "male"}
+  },
+    "selectedPet": "Hedwig"
+}
+```
+If we want all the information on the selected pet we can use `state.pets[state.selectedPet]`.
 
-How does this relate to the behaviour of your components? Let's say we have a component Checkout, that needs the information about the selected pet. You might be tempted to pass in `state.selectedPet` and `state.pets` to the component like so,  
+How does this relate to the behaviour of your components? Let's say we have a component `Checkout`, that needs the information about the selected pet. You might be tempted to pass in `state.selectedPet` and `state.pets` to the component like so,  
 ```JSX
 import Checkout from './Checkout';
 import {connect} from 'react-redux';
@@ -89,9 +106,12 @@ const mapStateToProps = state => ({
 
 export default connect(mapStateToProps)(Checkout);
 ```
-where we have made use of the [spread notation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax). This means that the prop never sees information it doesn't need.
+Where we have made use of the [spread notation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/Spread_syntax). This means that the prop never sees information it doesn't need.
 
 ### Passing functions as props
+
+Finally a simple change you can make to increase the efficiency of your code.
+
 Let's make a `School` Component, where we can add students at the click of a button. We could use this,
 ```JSX 
 class School extends Component {
@@ -135,7 +155,7 @@ class School extends Component {
 This is much nicer. Notice the change in the definition of change reminder. This is because of the nature of the keyword `this`. By using an arrow function in one of the 2 places we ensure that `this` refers to the instance of the Component `School` that we clicked. Alternatively what `this` refers to depends on how the function was called.  To learn more click [here](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this).
 
 ### Bonus tip - Get dev tools
-The dev tools for React and Redux are very useful. React giving you information on what components have been rendered, their state and props. Redux lets you see the action history, with the full state and the action at each stage. You can also change the state of components and Redux store.
+The dev tools for [React](https://github.com/facebook/react-devtools) and [Redux](https://github.com/zalmoxisus/redux-devtools-extension) are very useful. React giving you information on what components have been rendered, their state and props. Redux lets you see the action history, with the full state and the action at each stage. You can also change the state of components and Redux store.
 
 ## Conclusion
 To conclude React and Redux, are very useful but not magical. I started this project with no knowledge of React and these tips are the less obvious pieces of information I learnt. They are not essential to creating a working app which makes them easy to avoid/miss but they are very useful to make your code easier to deal with and cleaner to read.    
