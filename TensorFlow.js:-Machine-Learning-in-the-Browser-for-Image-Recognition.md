@@ -2,7 +2,7 @@
 
 ![TensorFlow.js](https://js.tensorflow.org/images/TF_JS_lockup.png)
 
-Using this relatively new development in machine learning, we attempted to build a web app that applied some of its features in order to recognise products sold in the office honesty store from a camera feed. Along the way we were met with several challanges, however, so hopefully by compiling some of what we learned it might save you some time should you decide to use TensorFlow.js in future.
+Using this relatively new development in machine learning, we attempted to build a web app that applied some of its features. We wanted to recognise products sold in the office honesty store from a camera feed. Along the way we were met with several challenges, however. Hopefully by compiling some of what we learned, it might save you some time should you decide to use TensorFlow.js in future.
 
 ## What's it good at?
 
@@ -46,11 +46,13 @@ This could explain some of the performance loss. While using our model training 
 
 ![WebGL Crash](https://i.gyazo.com/d8b2ada3aa3fb4dca5093bfed96c2cee.png)
 
-We believe these issues are down to TensorFlow.js having to guess at how much VRAM is available, as this information is not provided by the browser APIs to the JavaScript engine. As a result, it would fill up the VRAM, causing the browser to clean up it's WebGL instance altogether without any way to catch or prevent it. After which, WebGL would not function at all until the browser was restarted altogether.
+We believe these browser crashes are down to TensorFlow.js having to guess at how much VRAM is available, as this information is not provided by the browser APIs to the JavaScript engine. As a result, it would fill up the VRAM, causing the browser to clean up it's WebGL instance altogether without any way to catch or prevent it. After which, WebGL would not function at all until the browser was restarted altogether.
+
+It was possible to alter the TensorFlow.js source to fix these crashes by reducing the amount of VRAM it would attempt to use. While this did work, the performance was significantly reduced as a result, so much so that this wasn't a practical solution to the problem.
 
 ### Consider training outside the browser
 
-As previously mentioned, we wanted a model that could recognise around 50 different products from a shop - with the possibility to expand on this in future - but we had very little success training such a model in-browser. We were able to train a pretty good model using only 4 products, though. Therefore if a use case only requires a small number of classes, as with the aforementioned PacMan demo, you can expect to achieve reasonable results. But, anything much higher than this, is probably a no-go. As such it may be that, as in our situation, the models need to be trained using the Python TensorFlow library outside of the browser, exporting this to a web-friendly format for later use using [`tfjs-converter`](https://github.com/tensorflow/tfjs-converter).
+As previously mentioned, we wanted a model that could recognise around 50 different products from a shop - with the possibility to expand on this in future - but we had very little success training such a model in-browser. We were able to train a pretty good model using only 4 products, though. Therefore, if a use case only requires a small number of classes, as with the aforementioned PacMan demo, you can expect to achieve reasonable results. But, anything much higher than this, is probably a no-go. As such it may be that, as in our situation, the models need to be trained using the Python TensorFlow library outside of the browser, exporting this to a web-friendly format for later use using [`tfjs-converter`](https://github.com/tensorflow/tfjs-converter).
 
 ### Experiment with confidence metrics
 
@@ -60,7 +62,7 @@ Initially we simply set a threshold value, accepting any predictions with a conf
 
 In transfer-learning we are using an already trained model and re-purposing it for our own use. This is done by "chopping off" the last few layers of a model and training a new, smaller model to replace these few layers - taking the last layer used from the original model as an "activation" to act as our inputs to the new model.
 
-As such, you have a choice of which model to use for generating these activations. The MobileNet collection of models is an excellent place to start for image-retraining on mobile devices but there are several versions listed on [TensorFlow Hub](https://www.tensorflow.org/hub/modules/image). We saw obvious improvements by using MobileNet V2 as opposed to V1 for a start. Additionally there are different depth multipliers and image resolutions available. The depth multiplier is used to determine the number of nodes used to detect features in the image, a higher multiplier producing better accuracy at the cost of slower performance. Similarly lower image resolution sped up performance but reduced accuracy. 
+As such, you have a choice of which model to use for generating these activations. The MobileNet collection of models is an excellent place to start for image-retraining on mobile devices but there are several versions listed on [TensorFlow Hub](https://www.tensorflow.org/hub/modules/image). We saw obvious improvements by using MobileNet V2 as opposed to V1 for a start. Additionally, there are different depth multipliers and image resolutions available. The depth multiplier is used to determine the number of nodes used to detect features in the image, a higher multiplier producing better accuracy at the cost of slower performance. Similarly, lower image resolution sped up performance but reduced accuracy. 
 
 ![MobileNet V1 vs V2](https://github.com/tensorflow/models/blob/master/research/slim/nets/mobilenet/mnet_v1_vs_v2_pixel1_latency.png?raw=true)
 
@@ -84,8 +86,8 @@ Collecting the training data needed to build a model can be a *very* tedious pro
 
   By introducing an additional "unknown" class it can make it easier to determine if a product is present or not. This class contained lots of random images, such as an empty room or someone standing empty handed, that the model might see that didn't represent any particular product. This meant that if a product was not held in front of the camera while the model was predicting, the model wasn't trying its hardest to fit that image into one of the product classes, it simply classed it as unknown. That way we could be more confident in our models predictions when something else came out on top.
 
-## To summarise
+## In Summary
 
-Bringing this all together, we found that while TensorFlow.js is great for running in-browser predictions and even for re-training models on small datasets. However, should you wish to have a model trained on more than a few classes or with a dataset larger than a few hundred examples, you're probably best sticking to the regular TensorFlow libraries. Moreover, not all low-end hardware supports the WebGL features needed to perform such tasks and you may have to bring this into consideration.
+We found that while TensorFlow.js is great for running in-browser predictions and even for re-training models on small datasets. However, should you wish to have a model trained on more than a few classes or with a dataset larger than a few hundred examples, you're probably best sticking to the regular TensorFlow libraries. Moreover, not all low-end hardware supports the WebGL features needed to perform such tasks and you may have to bring this into consideration.
 
 Lastly, once you start building your models, it's important to carefully think through how to curate your training data as well as considering the best ways to interact with your model; both in terms of its inputs and how you generate activations, and how you react to its predictions.
